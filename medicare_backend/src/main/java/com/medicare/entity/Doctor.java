@@ -1,0 +1,2 @@
+package com.medicare.entity; import jakarta.persistence.*; import java.math.*;
+@Entity public class Doctor { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @OneToOne(optional=false) public User user; @ManyToOne public Specialization specialization; public String qualification; public Integer experience; public BigDecimal consultationFee; public String location; @Column(length=2000) public String about; public String profileImage; }

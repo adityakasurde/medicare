@@ -1,0 +1,1 @@
+package com.medicare.repository; import com.medicare.entity.*; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface SpecializationRepository extends JpaRepository<Specialization,Long>{ Optional<Specialization> findByNameIgnoreCase(String name); }

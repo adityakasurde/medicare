@@ -1,0 +1,2 @@
+package com.medicare.entity; import jakarta.persistence.*; import java.time.*;
+@Entity public class Availability { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @ManyToOne(optional=false) public Doctor doctor; @Enumerated(EnumType.STRING) public DayOfWeek dayOfWeek; public LocalTime startTime; public LocalTime endTime; public Integer slotDuration=30; public boolean active=true; }
