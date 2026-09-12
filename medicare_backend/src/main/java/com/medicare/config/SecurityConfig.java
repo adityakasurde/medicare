@@ -43,6 +43,14 @@ public class SecurityConfig {
                         corsConfigurationSource()
                 ))
 
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint((req, res, authException) -> {
+                            res.setContentType("application/json");
+                            res.setStatus(jakarta.servlet.http.HttpServletResponse.SC_UNAUTHORIZED);
+                            res.getWriter().write("{\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required to access this resource\"}");
+                        })
+                )
+
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
@@ -71,10 +79,21 @@ public class SecurityConfig {
 
                         // Doctor endpoints
                         .requestMatchers(
-                                "/api/doctor/**",
+                                "/api/doctor/**"
+                        )
+                        .hasRole("DOCTOR")
+
+                        .requestMatchers(
+                                org.springframework.http.HttpMethod.POST,
                                 "/api/medical-records/**"
                         )
                         .hasRole("DOCTOR")
+
+                        .requestMatchers(
+                                org.springframework.http.HttpMethod.GET,
+                                "/api/medical-records/**"
+                        )
+                        .authenticated()
 
                         // Everything else requires login
                         .anyRequest()
